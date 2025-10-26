@@ -1,0 +1,348 @@
+"query_id","query","provider_name","response"
+"1","What is quantum computing","perplexity","**Quantum computing** is a type of computation that harnesses the laws of quantum mechanics—specifically phenomena like superposition, entanglement, and quantum interference—to solve problems that are intractable or extremely complex for classical computers[1][2][5].
+
+Classical computers use binary bits that can be either 0 or 1. In contrast, **quantum computers use qubits**, which can exist in a superposition of both 0 and 1 at the same time and can be entangled with other qubits[2][3][5]. This allows quantum computers to process exponentially more combinations of data simultaneously compared to classical computers—each additional qubit doubles the computational capacity[2].
+
+Key Concepts:
+- **Superposition**: Qubits can be in multiple states simultaneously, unlike classical bits which are strictly 0 or 1. This property allows quantum computers to represent and explore many possible solutions at once[1][2][5].
+- **Entanglement**: Qubits can be correlated in such a way that the state of one instantly affects the state of another, even over long distances. This enables quantum computers to handle information in ways classical computers cannot[2][5].
+- **Quantum interference**: Quantum algorithms use interference to amplify the probability of correct answers and cancel out incorrect ones, which helps solve complex problems efficiently[5].
+
+Applications:
+- **Quantum computers** are expected to be particularly adept at tasks such as simulating physical systems governed by quantum mechanics, optimizing complex choices, cryptography, and certain machine learning tasks[4][6][7].
+- Current hardware is mostly experimental and limited to small-scale or highly specialized tasks, but research aims to scale up quantum computers for broader, practical uses[3][4][7].
+
+In summary, quantum computing represents a fundamental shift from traditional computing methods, potentially offering exponential speedups for specific computations by operating on quantum mechanical principles rather than classical logic[1][2][3][4]."
+"2","How does photosynthesis work?","perplexity","**Photosynthesis** is the process by which plants, algae, and certain bacteria convert light energy from the sun into chemical energy stored in the form of sugar (glucose), using carbon dioxide and water, and releasing oxygen as a byproduct[2][3][6][8].
+
+Photosynthesis occurs in two main stages:
+- **Light-dependent reactions:** These take place in the chloroplasts’ thylakoid membranes, where chlorophyll absorbs sunlight[1][2][3][5][6]. The absorbed energy splits water (H₂O), releasing oxygen (O₂) into the atmosphere and generating ATP and NADPH, molecules that store energy for cellular processes[2][3][4]. These reactions require sunlight directly.
+
+- **Light-independent reactions (Calvin cycle):** Occurring in the chloroplast stroma, this cycle uses ATP and NADPH (from the light-dependent reactions) along with carbon dioxide (CO₂) from the air to produce glucose (C₆H₁₂O₆)[2][3][5][7]. Here, the enzyme rubisco helps “fix” carbon from CO₂ into organic molecules, ultimately forming sugars for energy and growth[2][3].
+
+**Key points:**
+- **Chlorophyll** (the green pigment) captures sunlight, initiating the process[1][2][3].
+- **Water** is split, producing **oxygen**, which is released[2][3][4].
+- **Carbon dioxide** is fixed during the Calvin cycle into **glucose**, the main energy source for living organisms[2][3][7].
+- The overall chemical equation for photosynthesis is:
+
+\[
+6CO_2 + 6H_2O + \text{light energy} \rightarrow C_6H_{12}O_6 + 6O_2
+\]
+
+**Implications:**  
+Photosynthesis is fundamental for life on Earth—plants use it to build food, and virtually all other organisms rely on its products (sugars and oxygen) for energy and survival[4][10][12]."
+"3","Who won the World Cup in 2022?","perplexity","**Argentina** won the 2022 FIFA World Cup, defeating **France** in the final after a 3-3 draw, triumphing **4-2 on penalties**[1][2][3][5][6].
+
+The final, played on December 18, 2022, in Lusail, Qatar, is widely regarded as one of the greatest World Cup finals in history. Argentina led 2-0 at halftime with goals from Lionel Messi (penalty) and Ángel Di María. France, driven by a hat-trick from Kylian Mbappé (the second ever in a World Cup final), clawed back to level the score at 2-2 by the end of regulation. Both teams scored once more in extra time, ending 3-3 after 120 minutes[3][5]. 
+
+In the decisive penalty shootout, Argentina converted four penalties to France's two. This victory marked Argentina's third World Cup title (previous wins: 1978, 1986) and was a career-defining moment for Lionel Messi, who was named the tournament's best player and won the Golden Ball[3][6][8]."
+"4","Explain machine learning algorithms","perplexity","Machine learning algorithms are defined sets of computational procedures that enable computers to learn patterns from data and make predictions or decisions without being explicitly programmed for every scenario. These algorithms form the foundation of artificial intelligence systems, allowing machines to improve their performance through experience and data exposure[2][4].
+
+## Core Categories of Machine Learning Algorithms
+
+Machine learning algorithms fall into several fundamental categories, each designed to solve different types of problems and work with different kinds of data.
+
+**Supervised Learning** algorithms learn from labeled training data where both inputs and their corresponding correct outputs are provided. The algorithm builds a model that can map inputs to outputs, making it possible to predict outcomes for new, unseen data[1][3]. This category is divided into two main subcategories:
+
+Classification algorithms assign data points to predefined categories. Popular classification methods include logistic regression for binary outcomes, support vector machines that find optimal boundaries between classes, k-nearest neighbors that classify based on proximity to training examples, naive Bayes classifiers that apply probabilistic reasoning, and decision trees that create rule-based models[1][3].
+
+Regression algorithms predict continuous numerical values rather than discrete categories. Linear regression models relationships between variables using linear equations, while more sophisticated variants like ridge and lasso regression add regularization to prevent overfitting. Support vector regression, random forest regression, and neural network regression extend these concepts to handle more complex, non-linear relationships[1][3].
+
+**Unsupervised Learning** algorithms work with unlabeled data, discovering hidden patterns and structures without predetermined answers[1][7]. These algorithms excel at finding natural groupings and reducing data complexity:
+
+Clustering methods like k-means, hierarchical clustering, and DBSCAN group similar data points together, revealing organizational structures in the data. Dimensionality reduction techniques such as principal component analysis (PCA) and t-SNE compress high-dimensional data while preserving important relationships, making complex datasets easier to visualize and analyze[1][3].
+
+**Reinforcement Learning** algorithms learn through trial and error by interacting with an environment and receiving rewards or penalties for their actions. These include model-free methods like Q-learning and deep Q-networks, model-based approaches such as proximal policy optimization, and value-based methods like Monte Carlo and temporal difference learning[1].
+
+## How Machine Learning Algorithms Work
+
+Machine learning algorithms operate by identifying patterns in training data and using those patterns to make predictions about new data[6]. The learning process involves feeding data through mathematical models that adjust their internal parameters to minimize prediction errors. As the algorithm processes more examples, it refines its understanding and improves accuracy.
+
+The choice of algorithm depends on several factors: the nature of the problem (classification versus regression), the type and amount of available data, the need for model interpretability, and computational constraints. Simple algorithms like linear regression work well for straightforward relationships, while complex neural networks can capture intricate patterns in massive datasets but require substantial computational resources[3].
+
+## Ensemble Methods
+
+Ensemble learning combines multiple algorithms to create more powerful predictive models. Bagging techniques like random forests build multiple models independently and average their predictions, reducing variance and preventing overfitting. Boosting methods such as AdaBoost and gradient boosting sequentially build models that correct the errors of previous ones, while stacking combines different types of algorithms to leverage their complementary strengths[1]."
+"5","What are the health benefits of Mediterranean diet?","perplexity","The **Mediterranean diet** is associated with significant health benefits, including improved heart health, reduced risk of chronic diseases, better weight management, and longer lifespan[1][2][3][5][6]. 
+
+Key benefits supported by scientific studies include:
+- **Heart health:** People following the Mediterranean diet have lower risk factors for heart disease such as high blood pressure, cholesterol, and blood glucose levels[1][8][10]. The diet’s emphasis on healthy fats, like olive oil and nuts, lowers LDL (bad cholesterol) and reduces inflammation[3][5].
+- **Weight management:** Adherence to the diet tends to promote weight stability and may aid in weight loss or prevent excessive weight gain over time[1][2][7].
+- **Diabetes prevention and control:** Several studies show a lower risk of developing type 2 diabetes and improved blood sugar control (lower hemoglobin A1C levels) for those following this eating pattern[1][6][11].
+- **Reduced cancer risk:** High intake of fiber, antioxidants, and anti-inflammatory foods may lower the risk of certain cancers, including bowel and breast cancer[1][5][11].
+- **Cognitive and mental health:** The diet has been linked to lower rates of dementia, cognitive decline, and depression, likely due to reduced inflammation, improved blood flow, and nutrient-rich foods[1][3][9][11].
+- **Increase in lifespan:** Large cohort studies show consistent association between adherence to the Mediterranean diet and reduced mortality from all causes, including heart disease, cancer, and respiratory illness[3][5][6].
+- **Better sleep quality:** Research indicates a link between the diet and improved sleep duration, efficiency, and overall sleep quality[1][3].
+- **Lower inflammation:** Consumption of fruits, vegetables, whole grains, and healthy fats helps decrease chronic inflammation, which contributes to various chronic diseases[3][5].
+
+The Mediterranean diet focuses on:
+- **High intake** of fruits, vegetables, legumes, whole grains, nuts, and olive oil.
+- **Moderate consumption** of fish and poultry.
+- **Low intake** of red meat, processed foods, and saturated fats.
+- **Optional moderate red wine** with meals.
+
+Overall, the Mediterranean diet is regarded as a highly sustainable and evidence-supported approach to promoting overall health and longevity[5][6]."
+"6","How do neural networks work?","perplexity","Neural networks are machine learning models inspired by the structure of the human brain, consisting of layers of interconnected units called **neurons** that process information using weighted connections, activation functions, and learning algorithms[1][3][7].
+
+A neural network typically operates as follows:
+- **Input layer**: Receives raw data (such as features describing an email for spam detection)[1][3][5][7].
+- **Hidden layers**: Transform inputs through weighted sums and non-linear activation functions; each neuron processes its inputs, applies weights, adds a bias, and outputs a value[1][6][7]. Activation functions—such as **ReLU**, **sigmoid**, or **tanh**—introduce non-linearity, allowing the model to capture complex relationships in the data[1][5][7].
+- **Output layer**: Produces the final prediction, such as the probability of an email being spam[1][3].
+
+**Learning process**:
+- In the initial **forward propagation**, data flows from the input layer through the hidden layers to the output layer, with each neuron's output determined by the weighted sum of its inputs and its activation function[1][3][5].
+- The model compares its output to the correct answer using a **loss function**, such as mean squared error or cross-entropy[1].
+- Through **backpropagation**, the neural network calculates gradients (the direction and magnitude for adjustment) of the weights and biases to minimize the loss[1][4].
+- **Optimization algorithms** (like stochastic gradient descent) are used to iteratively update the weights and biases, improving the network's accuracy over time[1][4].
+
+**Key characteristics**:
+- **Weights** represent the strength of connections between neurons and are learned through training[3][7].
+- **Biases** allow neurons to activate even if input values are low or zero, adding flexibility to the mapping[3][7].
+- Deep neural networks have many hidden layers, which allows them to learn hierarchical and highly complex patterns in large datasets, but also requires more data and computational power[7].
+
+In summary, neural networks learn by adjusting internal parameters to transform raw input data into useful outputs, enabling complex tasks such as image recognition, language processing, and decision making—all with minimal explicit programming[3][6][7][9]."
+"7","What is CRISPR gene editing?","perplexity","**CRISPR gene editing** is a technology that allows scientists to make precise changes to an organism’s DNA by cutting it at specific locations and then modifying or repairing it using the cell’s natural mechanisms[1][3][5][7][8][10].
+
+CRISPR, short for **Clustered Regularly Interspaced Short Palindromic Repeats**, was adapted from a bacterial immune system that protects bacteria against viruses by identifying and cutting viral DNA[1][5][12]. In gene editing, the key components are:
+- **Cas9 enzyme:** Works as molecular scissors to cut DNA.
+- **Guide RNA (gRNA):** Directs Cas9 to the exact location in the DNA sequence to be edited[3].
+
+Once Cas9 makes a cut in the DNA, scientists can:
+- **Change, remove, or add genetic material** using templates provided to the cell or by harnessing the cell’s own DNA repair pathways[1][2][7].
+- “**Knock out**” a gene (disrupt its function), **replace** a faulty sequence, or **alter how genes are expressed** (epigenetic editing)[1][9].
+
+**CRISPR’s advantages** over previous genome-editing techniques include:
+- **Speed**: Faster editing process.
+- **Cost-effectiveness:** Lower laboratory expenses.
+- **Accuracy and efficiency:** Highly targeted and reliable DNA modifications[5][2][9].
+
+This technology is now widely used for:
+- Treating genetic diseases (ex: sickle cell disease),
+- Improving crops and agriculture,
+- Advancing biotechnology and basic biological research[1][2][9].
+
+**Ethical and safety concerns** remain, especially regarding the potential for off-target effects and the implications of genetic modification in humans[2][7][11].
+
+In summary, CRISPR gene editing enables highly precise changes to DNA, revolutionizing genetic research, therapy, and applications across medicine, agriculture, and beyond[1][3][5][7][9]."
+"8","Explain the theory of relativity","perplexity","The **theory of relativity** developed by Albert Einstein consists of two related frameworks—**special relativity** and **general relativity**—that fundamentally reshape our understanding of space, time, motion, energy, and gravity[7][6].
+
+**Special Relativity (1905):**
+- Describes the behavior of objects moving at constant speeds, especially those close to the speed of light, excluding the effects of gravity[3][9].
+- Asserts that the **laws of physics are the same for all observers in uniform motion** (constant velocity), regardless of their relative speeds[2][3].
+- **The speed of light in a vacuum is constant for all observers**, no matter how fast they are moving or the movement of the light source[2][6].
+- Introduces the concept that **space and time are not absolute**; instead, they merge into a single continuum called **space-time**[7][6].
+- Predicts **time dilation** (moving clocks run slower) and **length contraction** (moving objects appear shorter in the direction of motion), as well as **relativity of simultaneity** (events that are simultaneous for one observer may not be for another)[1][9].
+- Establishes the famous equation **E = mc²**, showing the equivalence of energy (E) and mass (m), where c is the speed of light[1][6].
+
+**General Relativity (1915):**
+- Extends special relativity to include **acceleration** and, crucially, explains **gravity** not as a force, but as a consequence of massive objects **curving space-time**[5][7].
+- Illustrates that objects cause space-time to deform (imagine mass pressing into a sheet, curving it), and this curvature affects the motion of other objects—what we perceive as **gravity**[5][8].
+- Has led to predictions and discoveries such as **black holes**, **gravitational waves**, and the behavior of the cosmos on large scales[7][5].
+
+**Key Implications:**
+- **No absolute reference frame:** All motion and measurements are relative to a chosen frame of reference; there is no fixed, universal backdrop[1][2].
+- **Space-time continuum:** Space and time are intertwined and their measurements depend on the observer’s motion[6][7].
+- **Gravitational phenomena:** General relativity is required to accurately describe strong gravitational effects and cosmological phenomena such as the expansion of the universe, the formation of galaxies, and the bending of light by gravity[7][5].
+
+In summary, the **theory of relativity** revolutionized physics by showing that space and time are interconnected and that the laws of physics—including the constant speed of light—apply equally to all non-accelerating observers, while gravity is understood as the curvature of space-time due to mass[1][7][6][5]."
+"9","What causes climate change?","perplexity","Climate change is primarily driven by human activities that release greenhouse gases into the atmosphere, with burning fossil fuels being the single largest contributor. The energy sector alone accounts for roughly 76 percent of total emissions[1].
+
+## Main Human Causes
+
+**Burning fossil fuels** such as coal, oil, and natural gas for energy production, transportation, and industry is the dominant cause of climate change[2][3]. These activities release massive amounts of carbon dioxide and other heat-trapping gases into the atmosphere. Fossil fuels account for around 68 percent of global greenhouse gas emissions[7], with carbon dioxide produced by human activities being the largest contributor to global warming[5].
+
+**Deforestation** significantly contributes to climate change by removing trees that naturally absorb carbon dioxide. When forests are cut down or burned to make way for farming, they release stored carbon back into the atmosphere. Deforestation accounts for approximately 9 percent of human-caused CO2 emissions[1].
+
+**Agriculture and farming** release greenhouse gases through multiple pathways. Livestock farming produces methane, while the use of fertilizers releases nitrous oxide into the atmosphere[3]. These activities, combined with land-use changes, intensify the warming effect.
+
+## The Greenhouse Effect
+
+Greenhouse gases act like a blanket around Earth, trapping heat from the sun and preventing it from escaping back into space[5]. While these gases occur naturally, human activities have dramatically increased their concentrations in the atmosphere. By 2023, carbon dioxide concentration had risen to 51 percent above its pre-industrial level[5].
+
+The main greenhouse gases include **carbon dioxide** from burning fossil fuels and deforestation, **methane** from natural gas production and livestock, and **nitrous oxide** from agricultural fertilizers[3]. Methane is particularly potent, being a more powerful greenhouse gas than CO2, though it has a shorter atmospheric lifetime[5].
+
+## Current Warming Trends
+
+The planet is now warming faster than at any point in human history[2][3]. The decade from 2015-2024 was the warmest recorded, with global average temperature reaching 1.55°C above pre-industrial levels in 2024[5]. Human-induced global warming is currently increasing at a rate of 0.25°C per decade[5]. Natural causes such as changes in solar radiation or volcanic activity are estimated to have contributed less than plus or minus 0.1°C to total warming between 1850 and 2019[5].
+
+Human activities that release greenhouse gases need to be urgently curbed to ensure a stable climate, as the world faces increasingly severe effects including extreme weather events, shifting weather patterns, melting ice, and rising sea levels[2][3]."
+"10","How does blockchain technology work?","perplexity","**Blockchain technology** is a decentralized digital ledger that securely records transactions in sequential blocks, each linked to the previous one by cryptographic hashes, making the data both tamper-resistant and transparent[1][2][3][10].
+
+A blockchain operates through these main steps:
+
+- **Transaction Recording**: When a transaction occurs, its details—such as parties involved, amount, and time—are grouped into a data block[1][5].
+- **Distributed Verification (Consensus)**: The proposed block is broadcast to all nodes (computers) in the network, who verify its validity using consensus mechanisms like Proof of Work or Proof of Stake[2][3][5].
+- **Block Addition & Linking**: Once consensus is reached, the block receives a cryptographic hash and is added to the blockchain. Each block includes a reference (hash) to the previous block, securely chaining them together[1][2][3][5].
+- **Ledger Sharing**: The updated blockchain ledger is distributed to all participants, ensuring everyone has identical records[1][5].
+- **Immutability & Transparency**: Any attempt to alter a block would break the cryptographic linkage and be immediately detected, enforcing unchangeable, transparent transaction history[1][4][10].
+
+**Key components** of blockchain technology include:
+
+- **Distributed ledger**: Multiple nodes maintain and store an identical copy of the entire blockchain[3][6].
+- **Cryptography**: Used for securing transaction data and linking blocks via hashes and digital signatures[3][10].
+- **Nodes**: Devices on the network that verify and store the blockchain[3].
+- **Consensus mechanism**: Algorithms ensuring agreement among nodes about adding new blocks (e.g., mining in Bitcoin)[2][3].
+- **Smart contracts**: Automated scripts that execute rules or agreements once predefined conditions are met[3].
+
+This architecture enables blockchains to support decentralized applications, cryptocurrencies, secure recordkeeping, and transparent contracts without requiring a central authority[3][10][13]."
+"11","What is dark matter?","perplexity","**Dark matter** is a theoretical form of matter that does not emit, absorb, or reflect light, making it **invisible** and detectable only through its gravitational effects on visible matter, radiation, and the large-scale structure of the universe[1][4][3].
+
+Dark matter constitutes about **85% of all mass in the universe** and roughly **27% of its total energy content**—ordinary matter (such as atoms, planets, and stars) makes up only about 5% by comparison[1][3][5]. The existence of dark matter was inferred originally from observed phenomena such as the rotation speeds of galaxies, the motions within galaxy clusters, and effects like **gravitational lensing** (where the gravity of unseen mass bends light from distant objects)[2][3][8].
+
+Key points:
+- **It does not interact with electromagnetic forces**: dark matter cannot be seen with telescopes because it doesn’t give off, absorb, or reflect any kind of light or other electromagnetic radiation[4][1][9].
+- **Its presence is detected by gravity**: dark matter’s gravitational pull affects the movement and organization of galaxies and galaxy clusters, serving as the ""invisible glue"" that holds cosmic structures together[1][6][8].
+- **Nature still unknown**: Although the leading hypothesis is that dark matter consists of some not-yet-identified subatomic particles (often referred to as ""non-baryonic""), it has never been directly detected[3][10]. Its search is one of the main challenges of modern astrophysics[3][10].
+- **Differentiated from dark energy**: while dark matter accounts for most of the universe’s mass, dark energy is a separate mysterious component thought to drive the accelerated expansion of the cosmos[1][3].
+
+In summary, dark matter is a central but mysterious component of the universe, observable only through its gravitational influence, and is crucial to understanding the large-scale structure and evolution of the cosmos[1][2][3][4]."
+"12","Explain the water cycle","perplexity","The **water cycle** is a continuous process in which water moves through the environment in various forms, driven primarily by the sun's energy[4][5][7][9]. It involves several main stages: **evaporation**, **condensation**, **precipitation**, and **runoff**[2][5][7].
+
+**Key stages of the water cycle:**
+
+- **Evaporation:** The sun heats liquid water found in oceans, lakes, and rivers, turning it into water vapor which rises into the atmosphere[1][2][5][6]. Plants also release water vapor through a process called *transpiration*[5][7][9].
+
+- **Condensation:** As water vapor rises, it cools and changes back into tiny liquid droplets, forming clouds and fog in the sky[1][3][5].
+
+- **Precipitation:** When these droplets combine and grow larger, or when the air can no longer hold them, they fall back to Earth as rain, snow, sleet, or hail[1][2][5].
+
+- **Runoff:** Water that returns to the surface may flow over land into bodies of water or seep into the ground, replenishing groundwater; this process also includes infiltration, where water is absorbed into the soil[2][5][6][9].
+
+**Additional processes:**
+- **Sublimation:** In cold regions, ice can turn directly into water vapor without melting into liquid, contributing to atmospheric moisture[1][6][9].
+- **Infiltration:** Water seeps from the surface into the ground, becoming groundwater[5][6][9].
+- **Collection:** Water gathers in oceans, rivers, lakes, and underground, restarting the cycle[3][5].
+
+**Importance and context:**
+- The water cycle recycles Earth's water, keeping it moving through the atmosphere, land, and bodies of water without ever creating new water[5][7].
+- It is fundamental to weather, climate, plant growth, and the availability of fresh water for life on Earth[4][7].
+
+All water on Earth is part of this ongoing cycle, transitioning between solid, liquid, and gas phases as it moves through different environments[5][7][11]."
+"13","What are the symptoms of diabetes?","perplexity","The most common symptoms of diabetes are **increased thirst**, **frequent urination**, **increased hunger**, **unexplained weight loss**, **fatigue**, **blurred vision**, and **slow-healing sores or frequent infections**[1][2][3][4][5][7][8].
+
+Additional and supporting details include:
+- **Tingling, pain, or numbness in the hands or feet** (more common in type 2 diabetes)[2][3][8][10].
+- **Dry mouth** and **itchy or dry skin**[1][10].
+- **Mood changes or irritability** can also occur[7].
+- In some cases, especially with **type 2 diabetes**, symptoms develop very slowly over years and can go unnoticed for a long time[2][4][5][7].
+- **Type 1 diabetes** symptoms tend to appear quickly and can be more severe, often including rapid weight loss and the presence of ketones in the urine (a sign of the body breaking down muscle and fat for energy)[1][2][7].
+- Some people may experience **recurrent infections**, such as urinary tract, vaginal, yeast, gum, or skin infections[1][3][5][7].
+- **Numbness or tingling** in extremities, **cuts/bruises slow to heal**, and **skin darkening** (especially in the neck, groin, or armpits) can also be seen, particularly in children with type 2 diabetes[2][3][5][11].
+- Women may have an increased risk of **vaginal yeast infections** and **urinary tract infections**, while men may experience **loss of muscle mass** if diabetes is untreated[1].
+
+If you notice any combination of these symptoms, especially if they develop suddenly or are severe, consult a healthcare provider for diagnosis and management[5][7][8]."
+"14","How do vaccines work?","perplexity","**Vaccines work by training the immune system to recognize and respond quickly to specific bacteria or viruses, allowing the body to fight off infection without causing illness[1][2][5].**
+
+Vaccines contain either antigens—pieces of the germ such as proteins or sugars—or genetic instructions (DNA or RNA) that direct the body to produce these antigens[1][4][5]. When introduced, these antigens stimulate the immune system to produce **antibodies**, which are specialized proteins that bind to and neutralize the pathogen[1][2][4]. In addition, the immune system generates **memory cells** (T and B lymphocytes) that remember how to fight the microbe if exposed again in the future, providing long-term protection[2][3][5].
+
+Types of vaccines include:
+- **Live attenuated vaccines:** use a weakened form of the germ[4][5].
+- **Inactivated vaccines:** use germs that have been killed or parts of the germ[4][5].
+- **Toxoid vaccines:** use an inactivated toxin produced by the bacteria[4].
+- **mRNA and DNA vaccines:** provide genetic instructions for the body to produce an antigen[5].
+
+This immune training typically does not cause disease, but it can sometimes cause mild symptoms as side effects. Importantly, when a high proportion of the population is vaccinated, **herd immunity** protects those who cannot safely be vaccinated by reducing disease spread[1][5].
+
+Vaccines are rigorously tested for safety and monitored for side effects[1]. They are a safer and more controlled way for the body to develop immunity compared to natural infection[2]."
+"15","What is artificial general intelligence?","perplexity","Artificial general intelligence (**AGI**) is a hypothetical form of artificial intelligence that would be capable of performing any intellectual task at a level equal to or surpassing that of a human being[1][3][5][7][9]. AGI is distinct from current forms of AI, known as **artificial narrow intelligence (ANI)**, which are specialized for specific tasks and cannot generalize knowledge or adapt flexibly across different domains[1][5][6][7][8].
+
+Key characteristics of AGI include:
+- **Human-like cognitive abilities:** AGI could understand, learn, reason, and apply knowledge broadly across tasks, not just within a narrow area[1][3][5][7].
+- **Generalization and adaptability:** AGI could transfer skills between different domains and solve new, unfamiliar problems without task-specific programming[5][6][8][10].
+- **Autonomous learning:** AGI would possess the capability to self-teach, adapt to novel situations, and possibly have a degree of self-understanding[6][7].
+
+AGI remains a theoretical construct; no existing machine has achieved this level of general cognitive ability[1][3][5][7][8][9]. Researchers disagree about the specific requirements and timeline for achieving AGI, and debates persist on whether large language models like GPT-4 show early signs of general intelligence[5]. AGI is a major goal of AI research and features prominently in science fiction and future studies, carrying both vast potential benefits and significant ethical, societal, and existential risks[3][5][7]."
+"16","Explain the greenhouse effect","perplexity","The **greenhouse effect** is a natural process in which certain gases in Earth's atmosphere—known as **greenhouse gases**—trap heat from the Sun, warming the planet's surface and making it suitable for life[1][3][7].
+
+Earth receives **shortwave radiation** (mostly visible and near-infrared sunlight) from the Sun, which passes through the atmosphere and heats the surface[1][5]. The Earth's surface then emits **longwave (infrared) radiation** as heat. Greenhouse gases—such as **carbon dioxide**, **water vapor**, **methane**, **nitrous oxide**, and **ozone**—absorb much of this infrared radiation, preventing all the heat from escaping into space[3][4][6]. These gases then re-radiate some of the heat back towards the Earth's surface and lower atmosphere, acting much like a blanket and maintaining the planet's average temperature around 15 °C (59 °F), which is suitable for life[1][3][5].
+
+**Without the greenhouse effect**, Earth's average surface temperature would be about −18 °C (0 °F), far too cold for most forms of life to survive[1][2][5]. The effect is essential for maintaining the Earth's habitability.
+
+### Context and Supporting Details
+
+- **Enhanced greenhouse effect**: Human activities, especially the burning of fossil fuels, add extra greenhouse gases to the atmosphere, strengthening this effect beyond natural levels. This accumulation of gases traps more heat, causing **global warming** and leading to climate change[1][2][3].
+- **Water vapor** is the most abundant greenhouse gas and acts as a feedback, amplifying warming when the climate system is disturbed (for example, by increased carbon dioxide)[3].
+- The analogy to a *greenhouse* is not perfect; greenhouses mainly retain heat by physically blocking air movement, while the atmospheric greenhouse effect retains heat by absorbing and re-emitting radiation[1].
+
+### Key Greenhouse Gases
+
+- **Carbon dioxide (CO₂)**: Emitted naturally and by burning fossil fuels; remains in the atmosphere for long periods and has a strong warming effect[1][2][3].
+- **Methane (CH₄)**
+- **Water vapor (H₂O)**
+- **Nitrous oxide (N₂O)**
+- **Ozone (O₃)**
+- **Chlorofluorocarbons (CFCs)**
+
+An excessive increase in greenhouse gases (as seen on Venus) can cause dangerous overheating[2]. On Earth, monitoring and managing greenhouse gas emissions is essential for controlling global warming and maintaining climate stability."
+"17","What is the human genome project?","perplexity","The **Human Genome Project (HGP)** was a major international scientific initiative from 1990 to 2003 that aimed to map and sequence the entire human genome—the complete set of DNA bases that makes up human genetic material[1][3][7]. Its primary objective was to determine the order of all the base pairs in human DNA and identify all human genes[1][5][7].
+
+The HGP brought together scientists from many countries and institutions in a collaborative effort, resulting in the first nearly complete sequence of the human genome in 2003, covering over 90% at that time[1][3][6]. This reference genome is a mosaic assembled from DNA samples of several individuals, providing a resource that represents the genetic makeup common to all humans[3][4]. 
+
+**Key aspects:**
+- **Sequenced roughly 3 billion DNA base pairs** found in human chromosomes[3][5].
+- **Identified and mapped the locations of all human genes,** estimated between 20,000 and 25,000[5].
+- **Advanced open data sharing** practices in science, with data released quickly and freely to the public[1][7].
+- **Catalyzed new fields,** such as genomics, and informed research on the genetic basis of diseases[2][10].
+- **Highlighted ethical, legal, and social implications** of genomic information, prompting new policies and research on these issues[2][1].
+
+The Human Genome Project produced a foundation for understanding human biology and disease, and remains one of the most significant scientific achievements of the 20th century[1][6]."
+"18","How does solar energy work?","perplexity","**Solar energy works by converting sunlight into electricity using the photovoltaic (PV) effect in solar panels, which generate direct current (DC) that is then converted to alternating current (AC) for use in homes and businesses[1][2][6][7][12].**
+
+Photovoltaic (PV) cells, made from semiconductor materials such as silicon, are at the core of solar panels[3][5][7]. When sunlight (composed of photons) strikes these PV cells, the energy from the photons is absorbed by the semiconductor[7]. This energy knocks electrons loose from their atomic bonds within the material, creating free electrons and corresponding ""holes"" (the spaces left behind by the electrons)[3][7][5].
+
+This process happens at a region inside the cell called the **p-n junction**, formed by layering two types of semiconductor material: one with an excess of electrons (n-type) and one with a deficit (p-type)[5]. The separation of charges across this junction creates an electric field, generating a voltage. When an external wire connects the cell to a load (like a home appliance), the free electrons flow through the wire, producing an electric current—this is the DC electricity generated by the panel[3][7][9].
+
+Since most household appliances use AC electricity, the **DC electricity from the panels flows into an inverter**, which converts it to usable AC electricity[1][2][12]. This electricity can power your home or business, and any excess can be fed back into the grid or stored in batteries for later use[1][2].
+
+**Key components of a solar energy system:**
+- **Solar panels** with PV cells (mainly silicon-based)
+- **Inverter** (converts DC to AC)
+- **Meter** (monitors production and usage)
+- **Consumer unit** (distribution inside the building)[1][2][12]
+
+**In summary:** Solar panels capture sunlight and convert it into electricity through the photovoltaic effect, using semiconductor technology to create a flow of electrons, which is harnessed as electrical power for everyday use[1][2][7][12]."
+"19","What is quantum entanglement?","perplexity","**Quantum entanglement** is a phenomenon in quantum physics where two or more particles become linked so that the state of one particle instantly determines the state of the other—regardless of the distance separating them[1][2][5][9].
+
+This connection means that measurements of certain properties (such as spin, polarization, or momentum) on one particle are always correlated with measurements on its entangled partner, even when the particles are light-years apart[1][2][5]. Unlike simple classical correlations (such as two synchronized clocks), entangled particles form a *collective quantum identity*, making it impossible to fully describe one particle without also describing its entangled counterparts[3][5].
+
+**Key details:**
+
+- The entangled particles share a *quantum state*, so knowing the outcome of a measurement on one particle allows prediction of the other's outcome[1][2][5].
+- This phenomenon defies classical physics and locality, which states that objects can only be influenced by their surroundings and not instantaneously at a distance[2][5].
+- Entanglement is fundamental for quantum technologies, including quantum computing, quantum cryptography, and quantum teleportation[2].
+- Albert Einstein famously called it “spooky action at a distance” because it appeared to violate classical ideas about causality and transmission of signals[2][4][7][9].
+- Mathematically, an entangled state is described such that the joint state of particles cannot be separated into individual particle descriptions; for instance, the Bell state is a classic example[2][5].
+
+In summary, **quantum entanglement** describes a unique and measurable non-local connection between quantum particles, enabling new possibilities for technology and challenging our understanding of nature at its deepest level[2][3][5]."
+"20","Explain the principles of evolution","perplexity","Evolution is the change in heritable characteristics of biological populations over successive generations, representing the unifying framework within which biologists understand the living world[3]. The principles of evolution can be understood through several key mechanisms and foundational concepts that explain how species change over time.
+
+## Core Mechanisms of Evolution
+
+Four primary mechanisms drive evolutionary change in populations: **mutation, genetic drift, natural selection, and gene flow**[1]. Each mechanism affects populations differently in terms of fitness, adaptation, average phenotype, and genetic diversity.
+
+**Mutation** serves as the ultimate source of all genetic variation, occurring when errors arise in DNA within heritable cells[1]. While mutation rates are relatively low—ranging from 10^-6 for average human genes to 10^-10 for bacterial genes—these random changes create the standing genetic variation necessary for evolution to occur[1]. Mutations generate new heritable phenotypes regardless of whether they improve fitness or provide adaptation.
+
+**Natural selection** operates when individuals with certain inherited characteristics survive and reproduce more successfully than others[2]. This differential reproductive success causes advantageous genes to become more common in populations over time. Selection pressures vary with environmental conditions; for example, in medium ground finches, wet years with abundant small soft seeds favor smaller-beaked birds, while dry years with large tough seeds favor larger-beaked individuals[2].
+
+**Genetic drift** and **gene flow** represent additional mechanisms that alter allele frequencies across generations, though their specific effects depend on population size, migration patterns, and other demographic factors[1].
+
+## The VIST Framework
+
+The fundamental principles of natural selection can be organized into four interconnected components: **variation, inheritance, selection, and time**[2][5].
+
+**Variation** recognizes that individuals within populations differ in their genetic makeup, producing diverse physical features and characteristics[2]. This variation provides the raw material upon which selection can act.
+
+**Inheritance** ensures that parents pass genetic material to their offspring, allowing advantageous traits to persist across generations[2]. Without heritable variation, evolutionary change cannot occur.
+
+**Selection** describes how individuals with beneficial inherited characteristics produce more offspring, causing their genes to become increasingly common in populations[2]. This process represents the non-random component of evolution.
+
+**Time** acknowledges that evolutionary changes accumulate gradually, occurring over vastly different timescales depending on the organism and context[2]. HIV evolution occurs very rapidly, while whale evolution required millions of years to transform land-dwelling ancestors into marine mammals[2].
+
+## Levels of Evolutionary Change
+
+Evolution operates at two distinct scales. **Microevolution** refers to changes in gene frequencies within populations, often occurring over short periods and becoming visible only after data collection across multiple generations[3]. **Macroevolution** encompasses larger-scale changes within entire taxonomic groups over extended timeframes, including the formation of new traits, creation of new species, and extinction events[3].
+
+## Additional Evolutionary Principles
+
+Beyond these core mechanisms, evolutionary biology recognizes principles of **connectivity** and **eco-evolutionary dynamics**[5]. These principles address how populations interact with each other and their environments, creating feedback loops between ecological and evolutionary processes. The theory of common descent explains that all organisms—animals, plants, and microorganisms—trace back to a single origin of life, with every group descended from common ancestors[4]. This concept of descent with inherited modification represents the essence of biological evolution[7]."
