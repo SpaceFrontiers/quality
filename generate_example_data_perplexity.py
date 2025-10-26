@@ -61,7 +61,7 @@ def load_queries_from_csv(queries_file: str) -> list[tuple[int, str]]:
 def query_perplexity(
     client: Perplexity,
     query: str,
-    model: str = "sonar-pro",
+    model: str = "sonar-reasoning-pro",
     stream: bool = False,
 ) -> str:
     """
@@ -108,7 +108,7 @@ def generate_data(
     api_key: str,
     queries: list[tuple[int, str]],
     output_path: str,
-    model: str = "sonar-pro",
+    model: str = "sonar-reasoning-pro",
     stream: bool = False,
 ):
     """
@@ -204,7 +204,7 @@ def main():
     parser.add_argument(
         "--model",
         "-m",
-        default="sonar-pro",
+        default="sonar-reasoning-pro",
         help=(
             "Model to use for generating answers "
             "(default: sonar-pro, options: sonar, sonar-pro)"
