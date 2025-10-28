@@ -34,30 +34,65 @@ load_dotenv()
 
 
 class ResponseComparison(BaseModel):
-    """Schema for response comparison output."""
+    """Schema for blind judging with confidences."""
 
-    relevance_winner: str = Field(
+    # Winners by blind IDs (A/B/C/...) or 'tie'
+    relevance_winner_id: str = Field(
         description=(
-            "Name of the provider with the most relevant response, "
-            "or 'tie' if equal"
-        )
+            "Winner ID: one of 'A', 'B', 'C', ... or 'tie'"
+        ),
     )
-    diversity_winner: str = Field(
+    diversity_winner_id: str = Field(
         description=(
-            "Name of the provider with the most diverse/comprehensive "
-            "response, or 'tie' if equal"
-        )
+            "Winner ID: one of 'A', 'B', 'C', ... or 'tie'"
+        ),
     )
-    trustness_winner: str = Field(
+    trustness_winner_id: str = Field(
         description=(
-            "Name of the provider with the most trustworthy response, "
-            "or 'tie' if equal"
-        )
+            "Winner ID: one of 'A', 'B', 'C', ... or 'tie'"
+        ),
     )
+
+    # Per-dimension confidences (0-100)
+    relevance_confidence: int = Field(
+        description="Confidence 0-100 for relevance winner decision",
+        ge=0,
+        le=100,
+    )
+    diversity_confidence: int = Field(
+        description="Confidence 0-100 for diversity winner decision",
+        ge=0,
+        le=100,
+    )
+    trustness_confidence: int = Field(
+        description="Confidence 0-100 for trustness winner decision",
+        ge=0,
+        le=100,
+    )
+
+    # Human-readable winners (provider names). Computed in code via mapping.
+    relevance_winner: str | None = Field(
+        default=None,
+        description=(
+            "Provider name with most relevant response, or 'tie'"
+        ),
+    )
+    diversity_winner: str | None = Field(
+        default=None,
+        description=(
+            "Provider name with most diverse response, or 'tie'"
+        ),
+    )
+    trustness_winner: str | None = Field(
+        default=None,
+        description=(
+            "Provider name with most trustworthy response, or 'tie'"
+        ),
+    )
+
     reasoning: str = Field(
         description=(
-            "Detailed explanation comparing the responses and justifying "
-            "the winners for each dimension"
+            "Concise comparison (1-3 bullets per dimension) justifying winners"
         )
     )
 
@@ -90,43 +125,41 @@ class ResponseComparator:
             ResponseComparison
         )
 
-        # Define the prompt template
+        # Define the prompt template (blind A/B judging with improved rubric)
         self.prompt = ChatPromptTemplate.from_messages(
             [
                 (
                     "system",
-                    """You are an expert at comparing search results and \
-responses from different providers.
+                    """You are a neutral, highly critical judge comparing
+multiple responses to the same query.
+Judge content quality only; ignore brand, tone, verbosity, or formatting
+unless they affect clarity or correctness.
 
-You will be given a query and responses from multiple providers. Your task \
-is to determine which provider gives the BEST response for each of these \
-three dimensions:
+Decide the better response for each dimension:
+1) Relevance: Directly answers the asked question with correct scope and
+specificity.
+   - Prefer precise, on‑point answers; penalize partial, generic, or
+off‑scope content.
+2) Diversity: On‑topic breadth—multiple relevant facets, useful context,
+alternatives, caveats.
+   - Reward only on‑topic additions; penalize tangents and filler.
+3) Trustworthiness (aka "trustness"): Factual accuracy, credible
+specifics, citations/sources, internal consistency.
+   - Reward concrete, checkable claims; penalize unverifiable or likely
+incorrect statements.
 
-1. **Relevance**: Which response better answers the query?
-   - Consider directness, completeness, and how well it addresses what \
-was asked
-   - Avoid penalizing longer responses if they're still focused and relevant
-   - Choose 'tie' only if responses are truly equal in relevance
+Guidelines:
+- Be decisive; choose a winner unless differences are negligible. Use
+'tie' sparingly.
+- A significant flaw (inaccuracy, clear irrelevance) loses that
+dimension.
+- Normalize for style/length; do not reward verbosity or polish by
+itself.
+- Provide concise reasons with specific contrasts (1–3 bullets per
+dimension).
 
-2. **Diversity**: Which response is richer and more comprehensive?
-   - Consider breadth of coverage, multiple perspectives, additional context
-   - More information is better IF it's relevant and useful
-   - Choose 'tie' only if responses have similar comprehensiveness
-
-3. **Trustness**: Which response is more trustworthy and reliable?
-   - Consider evidence quality, source citations, factual accuracy
-   - Look for specificity, data, and authoritative information
-   - Choose 'tie' only if both are equally trustworthy
-
-EVALUATION GUIDELINES:
-- Be decisive. Prefer choosing a clear winner over declaring a tie.
-- A response can win some dimensions and lose others.
-- Don't assume longer = better or shorter = better. Judge on quality.
-- If one response has a significant flaw (inaccuracy, irrelevance), it \
-should lose that dimension.
-- In your reasoning, explicitly compare the responses and explain why one \
-is better for each dimension.
-- Use the provider names exactly as given in the prompt.""",
+Return winners by blind IDs only (e.g., 'A', 'B', 'C', ... or 'tie') and
+include a confidence 0–100 for each dimension.""",
                 ),
                 (
                     "human",
@@ -134,10 +167,13 @@ is better for each dimension.
 
 {provider_responses}
 
-Compare these responses and determine which provider gives the best \
-response for each dimension (relevance, diversity, trustness).
-Use the exact provider names from above. Use 'tie' only if responses are \
-truly equal in a dimension.""",
+Compare the responses and choose the winner for each dimension
+(relevance, diversity, trustness).
+Return JSON for fields: relevance_winner_id, diversity_winner_id,
+trustness_winner_id, relevance_confidence, diversity_confidence,
+trustness_confidence, reasoning.
+Use only blind IDs ('A', 'B', 'C', ...) or 'tie' for winner IDs; do not
+output provider names in IDs.""",
                 ),
             ]
         )
@@ -148,18 +184,56 @@ truly equal in a dimension.""",
     def compare(
         self, query: str, provider_responses: Dict[str, str]
     ) -> ResponseComparison:
-        """Compare responses from different providers for a query."""
-        # Format provider responses for the prompt
+        """Compare responses using blind A/B/C judging.
+
+        Returns a ResponseComparison with winner IDs, confidences,
+        reasoning, and computed provider-name winners for backward
+        compatibility.
+        """
+        # Create stable ordering and blind IDs
+        items = list(provider_responses.items())
+        letters = [
+            chr(ord("A") + i) for i in range(min(len(items), 26))
+        ]
+        id_to_provider = {
+            letter: items[i][0]
+            for i, letter in enumerate(letters)
+        }
+        provider_to_id = {v: k for k, v in id_to_provider.items()}
+
+        # Format blinded responses for the prompt
         formatted_responses = "\n\n".join(
             [
-                f"**Provider: {provider}**\n{response}"
-                for provider, response in provider_responses.items()
+                f"Response {letter}:\n{items[i][1]}"
+                for i, letter in enumerate(letters)
             ]
         )
 
-        result = self.chain.invoke(
+        # Invoke model
+        result: ResponseComparison = self.chain.invoke(
             {"query": query, "provider_responses": formatted_responses}
         )
+
+        # Helper to normalize and map winner IDs back to provider names
+        def map_winner_id(winner_id: str) -> str:
+            if not winner_id:
+                return None  # type: ignore[return-value]
+            w = winner_id.strip().upper()
+            if w == "TIE":
+                return "tie"
+            # Single-letter ID
+            if len(w) == 1 and w in id_to_provider:
+                return id_to_provider[w]
+            # Fallbacks: if model returned provider name directly
+            if w in provider_to_id:
+                return w
+            return w  # as-is, last resort
+
+        # Compute human-readable winners
+        result.relevance_winner = map_winner_id(result.relevance_winner_id)
+        result.diversity_winner = map_winner_id(result.diversity_winner_id)
+        result.trustness_winner = map_winner_id(result.trustness_winner_id)
+
         return result
 
 
@@ -355,9 +429,15 @@ def main():
                     "providers_compared": ", ".join(
                         sorted(query_data["providers"])
                     ),
+                    # Winners mapped to provider names (keeps existing columns)
                     "relevance_winner": comparison.relevance_winner,
                     "diversity_winner": comparison.diversity_winner,
                     "trustness_winner": comparison.trustness_winner,
+                    # New confidence columns
+                    "relevance_confidence": comparison.relevance_confidence,
+                    "diversity_confidence": comparison.diversity_confidence,
+                    "trustness_confidence": comparison.trustness_confidence,
+                    # Original reasoning
                     "reasoning": comparison.reasoning,
                 }
             )
